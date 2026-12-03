@@ -29,7 +29,7 @@ html,body {
     background-color: #222;
     user-select: none;
     overflow-y: hidden;
-    overflow-x: auto;
+    overflow-x: hidden;
 }
 
 body {
@@ -44,10 +44,6 @@ body {
 a {
     text-decoration: none;
     color: white;
-}
-    
-.fontbawaan {
-    color: var(--font-bawaan);
 }
 
 /* notif */
@@ -74,47 +70,39 @@ a {
     -webkit-animation: notifinout 1s ease-in-out forwards;
 }
     
-    .isinotif {
-        outline: 3px solid #4b4b4b;
-        outline-offset: 3px;
-        animation: notifinout 1s ease-in-out forwards;
-        -webkit-animation: notifinout 1s ease-in-out forwards;
-    }
+.isinotif {
+    outline: 3px solid #4b4b4b;
+    outline-offset: 3px;
+    animation: notifinout 1s ease-in-out forwards;
+    -webkit-animation: notifinout 1s ease-in-out forwards;
+}
     
-    .notifout {
-        animation: notifinout 1s ease-in-out alternate-reverse;
-        -webkit-animation: notifinout 1s ease-in-out alternate-reverse;
-    }
+.notifout {
+    animation: notifinout 1s ease-in-out alternate-reverse;
+    -webkit-animation: notifinout 1s ease-in-out alternate-reverse;
+}
     
-    .atasnotif {
-        display: flex;
-        border-bottom: #4b4b4b solid 3px;
-        padding: 1rem 1rem;
-        background: repeating-linear-gradient(-45deg,
-            var(--notif-headline),
-            var(--notif-headline) 5%,
-            #000 5%,
-            #000 10%);
-        background-size: 100px 100px;
-        font-family: gtacurly;
-    }
+.atasnotif {
+    display: flex;
+    border-bottom: #4b4b4b solid 3px;
+    padding: 1rem 1rem;
+    background: repeating-linear-gradient(-45deg,var(--notif-headline),var(--notif-headline) 5%,#000 5%,#000 10%);
+    background-size: 100px 100px;
+    font-family: gtacurly;
+}
     
-    .atasnotif h1 {
-        letter-spacing:.25rem;
-        margin-left: 1rem;
-        align-self: center;
-    }
+.atasnotif h1 {
+    letter-spacing:.25rem;
+    margin-left: 1rem;
+    align-self: center;
+}
     
-    .tengahnotif {
-        display: flex;
-        padding: 3rem 1rem;
-        background: repeating-linear-gradient(-45deg,
-                    var(--notif-contentline),
-                    var(--notif-contentline) 5%,
-                    #000 5%,
-                    #000 10%);
-        background-size: 100px 100px;
-    }
+.tengahnotif {
+    display: flex;
+    padding: 3rem 1rem;
+    background: repeating-linear-gradient(-45deg,var(--notif-contentline),var(--notif-contentline) 5%,#000 5%,#000 10%);
+    background-size: 100px 100px;
+}
     
 .bawahnotif {
     border-top: #4b4b4b solid 3px ;
@@ -179,7 +167,75 @@ a {
     overflow: visible;
 }
   
-  
+      
+/* main  */
+main {
+    display: flex;
+    flex-direction: row;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+    
+section {
+    overflow: hidden;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 1rem;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    background-color: #222;
+}
+    
+.gambarkey {
+    border: #fff solid 2px;
+    margin: .15rem .6rem;
+    padding: .25rem;
+    border-radius: 5px;
+    -webkit-border-radius: 5px;
+    -moz-border-radius: 5px;
+    -ms-border-radius: 5px;
+    -o-border-radius: 5px;
+}
+    
+.quitmenu:hover .gambarkey, .quitmenu:focus .gambarkey{
+    color: var(--warna-emas);
+    border: var(--warna-emas) solid 2px;
+}
+    
+.quitmenu {
+    display: flex;
+    background-color: #000;
+    margin: 20px 10px;
+    border: #000 solid 2px;
+    width: fit-content;
+    z-index: 5;
+    position: relative;
+}
+    
+.quitmenu h3 {
+    padding: .4rem 1rem;
+    display: block;
+    background: repeating-linear-gradient(-45deg, #333, #333 5%, #111 5%, #111 10%);
+        background-size: 150px 150px;
+}
+    
+.quitmenu:focus h3, .quitmenu:hover h3{
+    color: var(--warna-emas);
+    background: repeating-linear-gradient(-45deg, #934e0070, #934e0070 5%, #050300 5%, #050300 10%);
+    background-size: 150px 150px;
+    animation: backgroundmovelinear 5s linear infinite;
+        -webkit-animation: backgroundmovelinear 5s linear infinite;
+}
+
+.h1 {
+    font-family: nfsmw;
+    font-size: 30px;
+    position: relative  ;
+}
+    
+    
 /* about section */
 
 .about {
@@ -195,11 +251,13 @@ a {
 .contentabout {
     display: flex;
     flex-direction: column;
+    overflow: visible;
 }
     
 .kanan {
     grid-area: kanan;
-    width: 70%;
+    width: 90%;
+    overflow: visible;
     margin: auto;
     position: relative;
 }
@@ -207,7 +265,6 @@ a {
 .kirik {
     position: relative;
     grid-area: kiri;
-    z-index: 10;
     margin: auto;
 }
     
@@ -240,7 +297,7 @@ a {
     font-size: 13pt;
     animation: notifinout .8s ease-in-out .8s, delay .8s step-end;
     -webkit-animation: notifinout .8s ease-in-out .8s, delay .8s step-end;
-    z-index: 10;
+    z-index: 5;
     position: relative;
     text-indent: 1rem;
     word-spacing: 4px;
@@ -265,18 +322,23 @@ a {
     -webkit-animation: kedap2notif 2s linear infinite alternate-reverse;
 }
     
+.fontbawaan {
+    color: var(--font-bawaan);
+    font-size: 10pt;
+}
+    
 .kanan h1, .kanan h3 {
-    z-index: 100;
+    z-index: 5;
     position: relative;
 }
     
 .kanan p::after {
     position: absolute;
     content: '';
-    transform: translate(-17rem, -7.8rem);
-    width: 105%;
-    height: 105%;
-    z-index: 10;
+    transform: translate(-5.75rem, -6.75rem);
+    width: 100%;
+    height: 100%;
+    z-index: 1;
     background: conic-gradient(from 90deg at top var(--corner-thickness) left var(--corner-thickness), #0000 25%, #fff 0) 0 0, conic-gradient(from 180deg at top var(--corner-thickness) right var(--corner-thickness), #0000 25%, #fff 0) 100% 0, conic-gradient(from 0deg at bottom var(--corner-thickness) left var(--corner-thickness), #0000 25%, #fff 0) 0 100%, conic-gradient(from -90deg at bottom var(--corner-thickness) right var(--corner-thickness), #0000 25%, #fff 0) 100% 100%;
     background-size: 4% 6%;
     background-repeat: no-repeat;
@@ -284,24 +346,29 @@ a {
     -webkit-animation: notifinout .5s ease-in-out forwards;
 }
     
-    .kanan .wrap::before {
-        content: '';
-        position: absolute;
-        width: 150%;
-        height: 200%;
-        z-index: 0;
-        top: -10%;
-        right: -33%;
-        background-image: url(Img/backgroundaboutkanan.png);
-        background-size: 100% 100%;
-        box-sizing: border-box;
-        background-repeat: no-repeat;
-        background-position: center;
-        filter:brightness(0);
-        -webkit-filter:brightness(0);
-        animation: backgraftrans .5s steps(1, end);
-        -webkit-animation: backgraftrans .5s step-end;
-    }
+.kanan .wrap{
+    position: relative;
+    overflow: visible;
+}
+    
+.kanan .wrap::before {
+    content: '';
+    position: absolute;
+    width: 150%;
+    height: 200%;
+    top: -10%;
+    right: -33%;
+    z-index: 0;
+    background-image: url(Img/backgroundaboutkanan.png);
+    background-size: 100% 100%;
+    box-sizing: border-box;
+    background-repeat: no-repeat;
+    background-position: center;
+    filter:brightness(0);
+    -webkit-filter:brightness(0);
+    animation: backgraftrans .5s steps(1, end);
+    -webkit-animation: backgraftrans .5s step-end;
+}
     
     
     
@@ -465,77 +532,9 @@ a {
     }
     
     /* main  */
-    main {
-        display: flex;
-        flex-direction: row;
-        width: 100vw;
-        height: 100vh;
-        overflow: hidden;
-    }
-    
-    section {
-        overflow: hidden;
-        display: block;
-        width: 100%;
-        height: 100%;
-        padding: 2rem;
-        flex-shrink: 0;
-        box-sizing: border-box;
-        background-color: #222;
-    }
-    
-    .gambarkey {
-        border: #fff solid 2px;
-        margin: .15rem .6rem;
-        padding: .25rem;
-        border-radius: 5px;
-        -webkit-border-radius: 5px;
-        -moz-border-radius: 5px;
-        -ms-border-radius: 5px;
-        -o-border-radius: 5px;
-    }
-    
-    .quitmenu:hover .gambarkey {
-        color: var(--warna-emas);
-        border: var(--warna-emas) solid 2px;
-    }
-    
-    .quitmenu:focus .gambarkey {
-        color: var(--warna-emas);
-        border: var(--warna-emas) solid 2px;
-    }
     
     .quitmenu {
-        display: flex;
-        background-color: #000;
         margin-left: 5%;
-        border: #000 solid 2px;
-        width: fit-content;
-    }
-    
-    .quitmenu h3 {
-        padding: .4rem 1rem;
-        display: block;
-        background: repeating-linear-gradient(-45deg, #333, #333 5%, #111 5%, #111 10%);
-            background-size: 150px 150px;
-    }
-    
-    .quitmenu:focus h3 {
-        color: var(--warna-emas);
-    
-        background: repeating-linear-gradient(-45deg, #934e0070, #934e0070 5%, #050300 5%, #050300 10%);
-        background-size: 150px 150px;
-        animation: backgroundmovelinear 5s linear infinite;
-            -webkit-animation: backgroundmovelinear 5s linear infinite;
-    }
-    
-    .quitmenu:hover  h3{
-        color: var(--warna-emas);
-    
-        background: repeating-linear-gradient(-45deg, #934e0070, #934e0070 5%, #050300 5%, #050300 10%);
-        background-size: 150px 150px;
-        animation: backgroundmovelinear 5s linear infinite;
-            -webkit-animation: backgroundmovelinear 5s linear infinite;
     }
     
     
@@ -577,10 +576,14 @@ a {
         font-size: 50px;
     }
     
+    .fontbawaan{
+        font-size: 15pt;
+    }
+    
     .kanan p::after {
         transform: translate(-23rem, -6.5rem);
         background-size: 3% 10%;
-        width: 102%;
+        width: 100%;
     }
     
     .kanan .wrap::before {
